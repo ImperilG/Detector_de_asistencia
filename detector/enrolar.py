@@ -10,7 +10,7 @@ import cv2
 import face_recognition
 
 ARCHIVO = Path("rostros.pkl")
-CAMARA = 1  
+CAMARA = 0 
 MUESTRAS_OBJETIVO = 8  
 
 

@@ -10,3 +10,6 @@ share/
 pyvenv.cfg
 __pycache__/
 .DS_Store
+
+# Respaldo del Excel de pruebas (datos de personas)
+asistencia_respaldo_pruebas.xlsx

@@ -35,15 +35,15 @@ from openpyxl.worksheet.table import Table, TableStyleInfo
 MODO_XIAO = "usb"                                      
 PUERTO_XIAO = ""             
 XIAO_IP = "192.168.1.50"     # solo para modo wifi
-UMBRAL = 0.60                
+UMBRAL = 0.45                # distancia maxima para aceptar (menor = mas estricto). El resumen entregado dice 0.50
 CUADROS_CONFIRMACION = 3     
 CUADROS_DESCONOCIDO = 6     
 ENFRIAMIENTO_ALERTA_S = 2    
-DURACION_MIN = 3           
-TOLERANCIA_MIN = 1          
-NTFY_TOPIC = "NOSEQUEPONER"              
+DURACION_MIN = 120           # minutos que dura la clase. CUIDADO: para pruebas usa 1 o 3, pero vuelve a 120 en clase real
+TOLERANCIA_MIN = 10          # hasta este minuto es "Puntual", despues "Retardo". CUIDADO: en pruebas se uso 0.5
+NTFY_TOPIC = ""              # CUIDADO: vacio = no manda nada. Un tema como "asistencia" es publico y cualquiera podria leer los ausentes
 VOZ_MAC = "Paulina"          
-CAMARA = 1                   
+CAMARA = 0                   # numero de la webcam; si abre el celular u otra camara, corre probar_camaras.py y cambialo
 ESCALA = 0.5                 
 # --- zona de registro ---
 ZONA_ANCHO = 0.50            
@@ -212,7 +212,7 @@ def encontrar_puerto():
         return PUERTO_XIAO
     from serial.tools import list_ports
     for p in list_ports.comports():
-        if p.vid == 0x303A or "usbmodem" in p.device:  # 0x303A = Espressif (la XIAO ESP32-C6)
+        if p.vid == 0x303A or "usbmodem" in p.device:  
             return p.device
     return None
 
@@ -229,7 +229,7 @@ def abrir_xiao():
         conexion.port = puerto
         conexion.baudrate = 115200
         conexion.timeout = 1
-        conexion.dtr = False  # asi no se reinicia la placa al abrir el puerto
+        conexion.dtr = False  
         conexion.rts = False
         conexion.open()
         _xiao_serial = conexion

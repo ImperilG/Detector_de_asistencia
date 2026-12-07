@@ -4,8 +4,8 @@
 const int PIN_SERVO = D0;      
 const int PIN_LED = D10;       
 const int ANGULO_REPOSO = 90;  
-const int ANGULO_A = 58;       
-const int ANGULO_B = 122;      
+const int ANGULO_A = 65;       
+const int ANGULO_B = 100;      
 const int VECES = 3;           
 const int PARPADEOS = 6;      
 

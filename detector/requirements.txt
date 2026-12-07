@@ -1,0 +1,16 @@
+# Dependencias del detector de asistencia (Python 3.9 o superior)
+# Instalar con instalar.sh, o a mano:
+#   pip install "setuptools<81"
+#   pip install -r requirements.txt
+#   pip install --no-deps face_recognition      <- aparte, para que pip no intente compilar dlib
+numpy
+opencv-python
+openpyxl
+requests
+pyserial
+Pillow
+Click
+dlib-bin
+face_recognition_models
+# Solo para la voz fuera de macOS (en Mac se usa el comando "say"):
+# pyttsx3

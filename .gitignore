@@ -1,0 +1,15 @@
+# Archivos del sistema y del editor (cambian solos y no aportan al proyecto)
+.DS_Store
+.obsidian/workspace.json
+.obsidian/workspaces.json
+.obsidian/cache
+
+# Datos de personas: NUNCA subir
+rostros.pkl
+rostros_respaldo.pkl
+asistencia*.xlsx
+sesion_actual.json
+ausentes.txt
+
+# Archivos temporales de Excel (se crean mientras el .xlsx esta abierto)
+~$*
